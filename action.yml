@@ -112,5 +112,8 @@ runs:
       run: |
         out="${{ steps.set-path.outputs.mm-data-dir }}"
         mkdir -p "$out"
-        unzip -o release-archive.zip -d "$out"
+        case "${{ runner.os }}" in
+          Windows) 7z x -y -o"$out" release-archive.zip ;;
+          *)       unzip -o release-archive.zip -d "$out" ;;
+        esac
         rm release-archive.zip
